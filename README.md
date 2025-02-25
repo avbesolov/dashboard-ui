@@ -6,7 +6,7 @@
 ## Clone project
 
 ```bash
-$ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-otus-app/dashboard-ui.git
+$ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-2025-01/avbesolov/documents-api.git
 ```
 
  

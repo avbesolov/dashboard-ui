@@ -79,8 +79,8 @@ window.env = {
   "SECURITYSESSIONID": "186a4",
   "npm_node_execpath": "/Users/petrovmp/.nvm/versions/node/v16.19.1/bin/node",
   "npm_config_prefix": "/Users/petrovmp/.nvm/versions/node/v16.19.1",
-  "PORT": "3000",
-  "HOST": "127.0.0.1",
-  "DOCUMENTS_API_BASE_URL": "http://158.160.4.189:3001",
-  "USERS_API_BASE_URL": "http://158.160.4.189:3002"  
+  // "PORT": "3000",
+  // "HOST": "127.0.0.1",
+  // "DOCUMENTS_API_BASE_URL": "http://158.160.4.189:3001",
+  // "USERS_API_BASE_URL": "http://158.160.4.189:3002"
 };

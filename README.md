@@ -1,52 +1,68 @@
-## Pre-installation
+## Предустановка
 
- 1. Setup `yarn` version 1.22.22 or higher.
- 2. Setup Node.js v16
+ 1. Установите `yarn` версии 1.22.22 или выше.
+ ```bash
+$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+$ sudo apt update
+$ sudo apt install yarn
+$ yarn --version
+ ```
+ 2. Установите Node.js v16
+ ```bash
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash # если nvm еще не установлен
+$ source ~/.bashrc
+$ nvm install 16 # если node.js 16 еще не установлен
+$ nvm use 16
+$ node --version
+ ```
 
-## Clone project
+## Git clone
 
 ```bash
 $ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-2025-01/avbesolov/documents-api.git
 ```
 
- 
-## Installation
+## Установка
 
 ```bash
-$  yarn install
+$ yarn install
 ```
 
-## Prepare environment
-
+## Подготовка окружения
 
 ```bash
-$  cp .env.example .env
+$ nano .env
 ```
-  
-  Replace values in `.env` according to your connection settings for users-api and documents-api.
+Пример файла
+```bash
+USERS_API_BASE_URL="http://158.160.4.189:3002"
+DOCUMENTS_API_BASE_URL="http://158.160.4.189:3001"
+PORT=3000
+HOST="127.0.0.1"
+```
 
-  USERS_API_BASE_URL and DOCUMENTS_API_BASE_URL are required
-
-## Build the app
+## Сборка приложения
 
 ```bash
-$  yarn build
+$ yarn build
 ```
 
-## Running the app
+## Запуск приложения
 
 ```bash
-$  yarn  start
+$ yarn start
+$ nohup yarn start & # запуск приложения в фоне
 ```
 
-## Check the app
+## Проверка работы приложения
 
-! Don't forget to check that users-api and documents-api are available from environment where you run dashboard-ui
+! Не забудьте проверить, доступны ли `users-api` и `documents-api` из среды, в которой вы запускаете `dashboard-ui`
 
 ```bash
 $ curl {DOCUMENTS_API_BASE_URL}/documents/health-check
 ```
-Successfully configured application return response like:
+Успешно настроенное приложение возвращает подобный ответ:
 
 ```json
 {
@@ -57,7 +73,7 @@ Successfully configured application return response like:
     "database_password":"yours_db_password",
     "database_name":"otus_users_db",
     "host":"0.0.0.0",
-    "port":"3000"
+    "port":"3002"
   },
   "createdDocumentsCount":9
 }
@@ -66,7 +82,7 @@ Successfully configured application return response like:
 ```bash
 $ curl {USERS_API_BASE_URL}/users/health-check
 ```
-Successfully configured application return response like:
+Успешно настроенное приложение возвращает подобный ответ:
 
 ```json
 {
@@ -77,10 +93,12 @@ Successfully configured application return response like:
     "database_password":"yours_db_password",
     "database_name":"otus_users_db",
     "host":"0.0.0.0",
-    "port":"3000"
+    "port":"3001"
   },
   "createdUsersCount":9
 }
 ```
 
-If APIs are not available or something is wrong with .env you will see errors on /users and /documents pages
+Если **API** недоступны или что-то не так с `.env`, вы увидите ошибки на страницах `/users` и `/documents`
+
+В случае успеха приложение будет доступно по адресу `http://{HOST_URL}:3000`

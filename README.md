@@ -20,7 +20,7 @@ $ node --version
 ## Git clone
 
 ```bash
-$ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-2025-01/avbesolov/documents-api.git
+$ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-2025-01/avbesolov/dashboard-ui.git
 ```
 
 ## Установка

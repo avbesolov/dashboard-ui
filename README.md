@@ -6,7 +6,7 @@ $ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 $ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
 $ sudo apt update
 $ sudo apt install yarn -y
-$ yarn --version
+$ yarn --version # проверить версию yarn
  ```
  2. Установите Node.js v16
  ```bash
@@ -14,7 +14,7 @@ $ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bas
 $ source ~/.bashrc
 $ nvm install 16 # если node.js 16 еще не установлен
 $ nvm use 16
-$ node --version
+$ node --version проверить версию node.js
  ```
 
 ## Git clone
@@ -26,6 +26,7 @@ $ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-2025-01/avbesolov/
 ## Установка
 
 ```bash
+$ cd dashboard-ui
 $ yarn install
 ```
 
@@ -33,15 +34,14 @@ $ yarn install
 
 Создайте файл .env с необходимыми переменными
 
-```bash
-$ nano .env
-```
 Пример файла
 ```bash
-USERS_API_BASE_URL="http://158.160.4.189:3002"
-DOCUMENTS_API_BASE_URL="http://158.160.4.189:3001"
+cat << EOF > .env
+USERS_API_BASE_URL="http://158.160.30.19:3002"
+DOCUMENTS_API_BASE_URL="http://158.160.30.19:3001"
 PORT=3000
 HOST="127.0.0.1"
+EOF
 ```
 
 ## Сборка приложения

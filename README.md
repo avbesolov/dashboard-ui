@@ -54,7 +54,8 @@ $ yarn build
 
 ```bash
 $ yarn start
-$ nohup yarn start & # запуск приложения в фоне
+$ yarn global add serve
+$ nohup serve -s build > serve.log 2>&1 &
 ```
 
 ## Проверка работы приложения

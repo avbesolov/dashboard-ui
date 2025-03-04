@@ -32,11 +32,11 @@ $ yarn install
 
 ## Подготовка окружения
 
-Создайте файл .env с необходимыми переменными
+Создайте файл `.env` с необходимыми переменными окружения
 
-Пример файла
+Пример файла:
 ```bash
-cat << EOF > .env
+$ cat << EOF > .env
 USERS_API_BASE_URL="http://158.160.30.19:3002"
 DOCUMENTS_API_BASE_URL="http://158.160.30.19:3001"
 PORT=3000
@@ -113,14 +113,26 @@ $ chmod +x docker-install.sh
 $ bash docker-install.sh
 ```
 
-2. Собираем образ
+2. Создайте файл `.env` с необходимыми переменными окружения
+
+Пример файла:
+```bash
+$ cat << EOF > .env
+USERS_API_BASE_URL="http://158.160.30.19:3002"
+DOCUMENTS_API_BASE_URL="http://158.160.30.19:3001"
+PORT=3000
+HOST="127.0.0.1"
+EOF
+```
+
+3. Собираем образ
 ```bash
 $ docker build -t dashboard-ui .
 ```
 
-3. Поднимаем контейнер с микросервисом
+4. Поднимаем контейнер с микросервисом
 ```bash
-$ docker run -d -p 3000:3000 --name dashboard-ui dashborad-ui
+$ docker run -d -p 3000:3000 --name dashboard-ui dashboard-ui
 ```
 
 Приложение будет доступно по адресу `http://{HOST_URL}:3000`

@@ -44,21 +44,20 @@ HOST="127.0.0.1"
 EOF
 ```
 
-## Сборка приложения
+## Сборка микросервиса
 
 ```bash
 $ yarn build
 ```
 
-## Запуск приложения
+## Запуск микросервиса
 
 ```bash
-$ yarn start
 $ yarn global add serve
 $ nohup serve -s build > serve.log 2>&1 &
 ```
 
-## Проверка работы приложения
+## Проверка работы микросервиса
 
 ! Не забудьте проверить, доступны ли `users-api` и `documents-api` из среды, в которой вы запускаете `dashboard-ui`
 
@@ -105,3 +104,23 @@ $ curl {USERS_API_BASE_URL}/users/health-check
 Если **API** недоступны или что-то не так с `.env`, вы увидите ошибки на страницах `/users` и `/documents`
 
 В случае успеха приложение будет доступно по адресу `http://{HOST_URL}:3000`
+
+# Деплой микросервиса в контейнере
+
+1. Устанавливаем докер при необходимости
+```bash
+$ chmod +x docker-install.sh
+$ bash docker-install.sh
+```
+
+2. Собираем образ
+```bash
+$ docker build -t dashboard-ui .
+```
+
+3. Поднимаем контейнер с микросервисом
+```bash
+$ docker run -d -p 3000:3000 --name dashboard-ui dashborad-ui
+```
+
+Приложение будет доступно по адресу `http://{HOST_URL}:3000`

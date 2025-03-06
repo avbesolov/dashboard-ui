@@ -120,8 +120,8 @@ $ bash docker-install.sh
 $ cat << EOF > .env
 USERS_API_BASE_URL="http://158.160.30.19:3002"
 DOCUMENTS_API_BASE_URL="http://158.160.30.19:3001"
-PORT=3000
-HOST="127.0.0.1"
+PORT="3000"
+HOST="postgresql-db" # Название контейнера с СУБД
 EOF
 ```
 
@@ -132,7 +132,7 @@ $ docker build -t dashboard-ui .
 
 4. Поднимаем контейнер с микросервисом
 ```bash
-$ docker run -d -p 3000:3000 --name dashboard-ui dashboard-ui
+$ docker run -d -p 3000:3000 --network my-network --name dashboard-ui dashboard-ui
 ```
 
 Приложение будет доступно по адресу `http://{HOST_URL}:3000`

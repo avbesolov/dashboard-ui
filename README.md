@@ -1,3 +1,14 @@
+# Dashboard-UI
+  - [Предустановка](#предустановка)
+  - [Подготовка окружения](#подготовка-окружения)
+  - [Клонирование проекта](#клонирование-проекта)
+  - [Установка yarn](#установка-yarn)
+  - [Подготовка окружения](#подготовка-окружения)
+  - [Сборка микросервиса](#сборка-микросервиса)
+  - [Запуск микросервиса](#запуск-микросервиса)
+  - [Проверка микросервиса](#проверка-работы-микросервиса)
+  - [Деплой микросервиса в контейнере](#деплой-микросервиса-в-контейнере)
+
 ## Предустановка
 
  1. Установите `yarn` версии 1.22.22 или выше.
@@ -17,13 +28,13 @@ $ nvm use 16
 $ node --version проверить версию node.js
  ```
 
-## Git clone
+## Клонирование проекта
 
 ```bash
 $ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-2025-01/avbesolov/dashboard-ui.git
 ```
 
-## Установка
+## Установка yarn
 
 ```bash
 $ cd dashboard-ui
@@ -64,6 +75,7 @@ $ nohup serve -s build > serve.log 2>&1 &
 ```bash
 $ curl {DOCUMENTS_API_BASE_URL}/documents/health-check
 ```
+
 Успешно настроенное приложение возвращает подобный ответ:
 
 ```json
@@ -84,6 +96,7 @@ $ curl {DOCUMENTS_API_BASE_URL}/documents/health-check
 ```bash
 $ curl {USERS_API_BASE_URL}/users/health-check
 ```
+
 Успешно настроенное приложение возвращает подобный ответ:
 
 ```json
@@ -105,13 +118,11 @@ $ curl {USERS_API_BASE_URL}/users/health-check
 
 В случае успеха приложение будет доступно по адресу `http://{HOST_URL}:3000`
 
+---
+
 # Деплой микросервиса в контейнере
 
-1. Устанавливаем докер при необходимости
-```bash
-$ chmod +x docker-install.sh
-$ bash docker-install.sh
-```
+1. Устанавливаем докер при необходимости. Описано [тут](#подготовка-окружения)
 
 2. Создайте файл `.env` с необходимыми переменными окружения
 
@@ -126,13 +137,15 @@ EOF
 ```
 
 3. Собираем образ
+
 ```bash
-$ docker build -t dashboard-ui .
+$ docker build -t besolov/dashboard-ui:v1 .
 ```
 
 4. Поднимаем контейнер с микросервисом
+
 ```bash
-$ docker run -d -p 3000:3000 --network my-network --name dashboard-ui dashboard-ui
+$ docker run -d -p 3000:3000 --network my-network --name dashboard-ui besolov/dashboard-ui:v1
 ```
 
 Приложение будет доступно по адресу `http://{HOST_URL}:3000`

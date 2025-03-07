@@ -122,7 +122,7 @@ $ curl {USERS_API_BASE_URL}/users/health-check
 
 # Деплой микросервиса в контейнере
 
-1. Устанавливаем докер при необходимости. Описано [тут](#подготовка-окружения)
+1. Устанавливаем докер при необходимости. Описано [тут](https://otusteam.gitlab.yandexcloud.net/devops/devops-2025-01/avbesolov/deploy-app#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-dockera)
 
 2. Создайте файл `.env` с необходимыми переменными окружения
 

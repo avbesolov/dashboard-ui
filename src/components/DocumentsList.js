@@ -9,6 +9,7 @@ const DocumentsList = (props) => {
   const documentsRef = useRef();
   const [isApiAvailable, setIsApiAvailable] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   documentsRef.current = documents;
 
@@ -16,18 +17,19 @@ const DocumentsList = (props) => {
     checkUsersApi();
   }, []);
 
-  useEffect(() => {
-    if (isApiAvailable) {
-      retrieveDocuments();
-      setShowAlert(false);
-    } else {
-      setShowAlert(true);
-      const timer = setTimeout(() => {
+    useEffect(() => {
+      if (isApiAvailable) {
+        retrieveDocuments();
         setShowAlert(false);
-      });
-      return () => clearTimeout(timer);
-    }
-  }, [isApiAvailable]);
+      } else {
+        const timer = setTimeout(() => {
+          setShowAlert(true);
+        }, 3000);
+
+        return () => clearTimeout(timer);
+      }
+      setLoading(false);
+    }, [isApiAvailable]);
 
   const retrieveDocuments = () => {
     DocumentService.getAll()
@@ -168,11 +170,11 @@ const DocumentsList = (props) => {
 
   return (
     <div className="list row">
-      { !isApiAvailable ?
+      {!loading && !isApiAvailable ? (
         <div className="col-md-12 list alert alert-danger text-center" role="alert">
           Documents API is not available!
-        </div> : null
-      }
+        </div>
+      ) : null}
       { isApiAvailable ? <div className="col-md-12 list">
         <table
           className="table table-striped table-bordered"

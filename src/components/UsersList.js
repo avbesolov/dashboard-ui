@@ -8,6 +8,7 @@ const UsersList = (props) => {
   const usersRef = useRef();
   const [isApiAvailable, setIsApiAvailable] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   usersRef.current = users;
 
@@ -20,12 +21,13 @@ const UsersList = (props) => {
         retrieveUsers();
         setShowAlert(false);
       } else {
-        setShowAlert(true);
         const timer = setTimeout(() => {
-          setShowAlert(false);
-        });
+          setShowAlert(true);
+        }, 3000);
+
         return () => clearTimeout(timer);
       }
+      setLoading(false);
     }, [isApiAvailable]);
 
   const retrieveUsers = () => {
@@ -139,11 +141,11 @@ const UsersList = (props) => {
 
   return (
     <div className="list row">
-      { !isApiAvailable ?
+      {!loading && !isApiAvailable ? (
         <div className="col-md-12 list alert alert-danger text-center" role="alert">
           Users API is not available!
-        </div> : null
-      }
+        </div>
+      ) : null}
       { isApiAvailable ? <div className="col-md-12 list">
         <Link to={"/add-user"} className="btn btn-success custom-margin">
           Add user

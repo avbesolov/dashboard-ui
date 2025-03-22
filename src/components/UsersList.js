@@ -22,7 +22,7 @@ const UsersList = (props) => {
         setShowAlert(true);
         const timer = setTimeout(() => {
           setShowAlert(false);
-        }, 3000);
+        }, 10000);
         return () => clearTimeout(timer);
       }
     }, [isApiAvailable]);

@@ -153,9 +153,9 @@ const DocumentsList = (props) => {
   return (
     <div className="list row">
       { !isApiAvailable ?
-        <div className="col-md-12 list alert alert-danger text-center" role="alert">
-          Documents API is not available!
-        </div> : null
+        // <div className="col-md-12 list alert alert-danger text-center" role="alert">
+        //   Documents API is not available!
+        // </div> : null
       }
       { isApiAvailable ? <div className="col-md-12 list">
         <table

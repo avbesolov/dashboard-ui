@@ -48,8 +48,8 @@ $ yarn install
 Пример файла:
 ```bash
 $ cat << EOF > .env
-USERS_API_BASE_URL="http://158.160.30.19:3002"
-DOCUMENTS_API_BASE_URL="http://158.160.30.19:3001"
+USERS_API_BASE_URL="http://158.160.139.159:3002"
+DOCUMENTS_API_BASE_URL="http://158.160.139.159:3001"
 PORT=3000
 HOST="127.0.0.1"
 EOF

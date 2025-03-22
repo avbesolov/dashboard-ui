@@ -41,17 +41,13 @@ const UsersList = (props) => {
   };
 
   const checkUsersApi = () => {
-    UserDataService.checkApi()
+    UsersDataService.checkApi()
       .then((state) => {
         setIsApiAvailable(state);
-        if (state) {
-          setShowAlert(false); // Скрыть предупреждение, если API доступен
-        }
       })
       .catch((e) => {
         console.log(e);
         setIsApiAvailable(false);
-        setShowAlert(false); // Скрыть предупреждение, если произошла ошибка
       });
   };
 

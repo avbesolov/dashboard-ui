@@ -45,14 +45,10 @@ const DocumentsList = (props) => {
     DocumentService.checkApi()
       .then((state) => {
         setIsApiAvailable(state);
-        if (state) {
-          setShowAlert(false);
-        }
       })
       .catch((e) => {
         console.log(e);
         setIsApiAvailable(false);
-        setShowAlert(false);
       });
   };
 

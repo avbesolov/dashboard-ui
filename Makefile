@@ -4,7 +4,7 @@ IMG_TAG := $(shell date "+%m-%d")
 
 lint:
 	@echo -e "\033[38;5;208mCode linting...\033[0m"
-	npm run lint
+	@yarn lint
 
 build:
 	@printf 'USERS_API_BASE_URL="%s"\n' "${USERS_API_BASE_URL}" \

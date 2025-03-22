@@ -12,9 +12,20 @@ const UsersList = (props) => {
   usersRef.current = users;
 
   useEffect(() => {
-    if (isApiAvailable) retrieveUsers();
-    checkUsersApi();
-  }, [isApiAvailable]);
+      checkUsersApi();
+    }, []);
+
+    useEffect(() => {
+      if (isApiAvailable) {
+        retrieveUsers();
+      } else {
+        setShowAlert(true);
+        const timer = setTimeout(() => {
+          setShowAlert(false);
+        }, 2000);
+        return () => clearTimeout(timer);
+      }
+    }, [isApiAvailable]);
 
   const retrieveUsers = () => {
     UserDataService.getAll()
@@ -124,9 +135,9 @@ const UsersList = (props) => {
   return (
     <div className="list row">
       { !isApiAvailable ?
-        // <div className="col-md-12 list alert alert-danger text-center" role="alert">
-        //   Users API is not available!
-        // </div> : null
+        <div className="col-md-12 list alert alert-danger text-center" role="alert">
+          Users API is not available!
+        </div> : null
       }
       { isApiAvailable ? <div className="col-md-12 list">
         <Link to={"/add-user"} className="btn btn-success custom-margin">

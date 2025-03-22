@@ -23,7 +23,7 @@ const DocumentsList = (props) => {
       setShowAlert(true);
       const timer = setTimeout(() => {
         setShowAlert(false);
-      }, 2000); // Задержка 2 секунды перед скрытием уведомления
+      }, 2000);
       return () => clearTimeout(timer);
     }
   }, [isApiAvailable]);

@@ -7,7 +7,7 @@ const UsersList = (props) => {
   const [users, setUsers] = useState([]);
   const usersRef = useRef();
   const [isApiAvailable, setIsApiAvailable] = useState(false);
-
+  const [showAlert, setShowAlert] = useState(false);
 
   usersRef.current = users;
 

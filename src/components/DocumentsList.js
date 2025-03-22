@@ -8,7 +8,7 @@ const DocumentsList = (props) => {
   const [data, setData] = useState({});
   const documentsRef = useRef();
   const [isApiAvailable, setIsApiAvailable] = useState(false);
-
+  const [showAlert, setShowAlert] = useState(false);
 
   documentsRef.current = documents;
 

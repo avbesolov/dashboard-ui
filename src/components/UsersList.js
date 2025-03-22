@@ -38,17 +38,17 @@ const UsersList = (props) => {
   };
 
   const checkUsersApi = () => {
-    DocumentService.checkApi()
+    UserDataService.checkApi()
       .then((state) => {
         setIsApiAvailable(state);
         if (state) {
-          setShowAlert(false);
+          setShowAlert(false); // Скрыть предупреждение, если API доступен
         }
       })
       .catch((e) => {
         console.log(e);
         setIsApiAvailable(false);
-        setShowAlert(false);
+        setShowAlert(false); // Скрыть предупреждение, если произошла ошибка
       });
   };
 

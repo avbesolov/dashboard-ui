@@ -9,26 +9,26 @@ const UsersList = (props) => {
   const [isApiAvailable, setIsApiAvailable] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [apiChecked, setApiChecked] = useState(false);
 
   usersRef.current = users;
 
   useEffect(() => {
-      checkUsersApi();
-    }, []);
+    checkUsersApi();
+  }, []);
 
-    useEffect(() => {
-      if (isApiAvailable) {
-        retrieveUsers();
-        setShowAlert(false);
-      } else {
-        const timer = setTimeout(() => {
-          setShowAlert(true);
-        }, 3000);
-
-        return () => clearTimeout(timer);
-      }
-      setLoading(false);
-    }, [isApiAvailable]);
+  useEffect(() => {
+    if (isApiAvailable) {
+      retrieveUsers();
+      setShowAlert(false);
+    } else if (apiChecked) {
+      const timer = setTimeout(() => {
+        setShowAlert(true);
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+    setLoading(false);
+  }, [isApiAvailable, apiChecked]);
 
   const retrieveUsers = () => {
     UserDataService.getAll()
@@ -41,13 +41,15 @@ const UsersList = (props) => {
   };
 
   const checkUsersApi = () => {
-    UsersDataService.checkApi()
+    UserDataService.checkApi()
       .then((state) => {
         setIsApiAvailable(state);
+        setApiChecked(true);
       })
       .catch((e) => {
         console.log(e);
         setIsApiAvailable(false);
+        setApiChecked(true);
       });
   };
 

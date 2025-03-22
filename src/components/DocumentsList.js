@@ -19,11 +19,12 @@ const DocumentsList = (props) => {
   useEffect(() => {
     if (isApiAvailable) {
       retrieveDocuments();
+      setShowAlert(false);
     } else {
       setShowAlert(true);
       const timer = setTimeout(() => {
         setShowAlert(false);
-      }, 10000);
+      }, 3000);
       return () => clearTimeout(timer);
     }
   }, [isApiAvailable]);

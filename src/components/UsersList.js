@@ -18,11 +18,12 @@ const UsersList = (props) => {
     useEffect(() => {
       if (isApiAvailable) {
         retrieveUsers();
+        setShowAlert(false);
       } else {
         setShowAlert(true);
         const timer = setTimeout(() => {
           setShowAlert(false);
-        }, 10000);
+        }, 3000);
         return () => clearTimeout(timer);
       }
     }, [isApiAvailable]);

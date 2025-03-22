@@ -7,6 +7,10 @@ variables:
   DOCKER_HOST: "${DOCKER_HOST}:${HEALTHCHECK_TCP_PORT}"
   DOCKER_TLS_CERTDIR: "${DOCKER_TLS_CERTDIR}"
 
+cache:
+  paths:
+    - node_modules/
+
 .common:
   tags:
     - executor

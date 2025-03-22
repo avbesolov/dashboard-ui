@@ -1,0 +1,41 @@
+stages:
+  - lint
+  - build-and-push
+
+variables:
+  HEALTHCHECK_TCP_PORT: "${HEALTHCHECK_TCP_PORT}"
+  DOCKER_HOST: "${DOCKER_HOST}:${HEALTHCHECK_TCP_PORT}"
+  DOCKER_TLS_CERTDIR: "${DOCKER_TLS_CERTDIR}"
+
+cache:
+  paths:
+    - node_modules/
+
+.common_node:
+  image: node:20-alpine
+  before_script:
+    - apk add --no-cache make
+    - npm install --loglevel=error
+  tags:
+    - executor
+
+lint:
+  stage: lint
+  extends:
+    - .common_node
+  script:
+    - make lint
+
+build-and-push:
+  stage: build-and-push
+  image: docker:dind
+  services:
+    - name: docker:dind
+      command: [ "--tls=false" ]
+  before_script:
+    - apk add --no-cache make
+  script:
+    - make build
+    - make push
+  tags:
+    - executor

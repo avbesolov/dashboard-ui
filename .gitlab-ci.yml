@@ -21,7 +21,7 @@ lint:
   image: jitesoft/node-yarn:16-slim
   before_script:
     - apk add --no-cache make
-    - yarn install --loglevel=error
+    - yarn install --loglevel=silent
   script:
     - make lint
 

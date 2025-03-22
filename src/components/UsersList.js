@@ -22,7 +22,7 @@ const UsersList = (props) => {
         setShowAlert(true);
         const timer = setTimeout(() => {
           setShowAlert(false);
-        }, 2000);
+        }, 3000);
         return () => clearTimeout(timer);
       }
     }, [isApiAvailable]);
@@ -38,13 +38,17 @@ const UsersList = (props) => {
   };
 
   const checkUsersApi = () => {
-    UserDataService.checkApi()
+    DocumentService.checkApi()
       .then((state) => {
-        setIsApiAvailable(state)
+        setIsApiAvailable(state);
+        if (state) {
+          setShowAlert(false);
+        }
       })
       .catch((e) => {
         console.log(e);
-        setIsApiAvailable(false)
+        setIsApiAvailable(false);
+        setShowAlert(false);
       });
   };
 

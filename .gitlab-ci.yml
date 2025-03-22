@@ -16,7 +16,7 @@ lint:
   extends: .common
   image: jitesoft/node-yarn:16-slim
   before_script:
-    - apt update && apt install make
+    - apk add --no-cache make
     - yarn install --loglevel=error
   script:
     - make lint

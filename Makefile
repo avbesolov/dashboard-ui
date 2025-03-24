@@ -1,6 +1,6 @@
 .PHONY: lint build push
 
-IMG_TAG := $(shell date "+%m-%d")
+IMG_TAG := "v$(shell date "+%m-%d")"
 
 lint:
 	@echo -e "\033[38;5;208mCode linting...\033[0m"

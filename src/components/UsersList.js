@@ -7,28 +7,14 @@ const UsersList = (props) => {
   const [users, setUsers] = useState([]);
   const usersRef = useRef();
   const [isApiAvailable, setIsApiAvailable] = useState(false);
-  const [showAlert, setShowAlert] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [apiChecked, setApiChecked] = useState(false);
+
 
   usersRef.current = users;
 
   useEffect(() => {
+    if (isApiAvailable) retrieveUsers();
     checkUsersApi();
-  }, []);
-
-  useEffect(() => {
-    if (isApiAvailable) {
-      retrieveUsers();
-      setShowAlert(false);
-    } else if (apiChecked) {
-      const timer = setTimeout(() => {
-        setShowAlert(true);
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-    setLoading(false);
-  }, [isApiAvailable, apiChecked]);
+  }, [isApiAvailable]);
 
   const retrieveUsers = () => {
     UserDataService.getAll()
@@ -43,13 +29,11 @@ const UsersList = (props) => {
   const checkUsersApi = () => {
     UserDataService.checkApi()
       .then((state) => {
-        setIsApiAvailable(state);
-        setApiChecked(true);
+        setIsApiAvailable(state)
       })
       .catch((e) => {
         console.log(e);
-        setIsApiAvailable(false);
-        setApiChecked(true);
+        setIsApiAvailable(false)
       });
   };
 
@@ -139,11 +123,11 @@ const UsersList = (props) => {
 
   return (
     <div className="list row">
-      {!loading && !isApiAvailable ? (
+      { !isApiAvailable ?
         <div className="col-md-12 list alert alert-danger text-center" role="alert">
           Users API is not available!
-        </div>
-      ) : null}
+        </div> : null
+      }
       { isApiAvailable ? <div className="col-md-12 list">
         <Link to={"/add-user"} className="btn btn-success custom-margin">
           Add user

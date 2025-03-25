@@ -7,10 +7,10 @@ lint:
 	@yarn lint
 
 build:
-	@printf 'USERS_API_BASE_URL="%s"\n' "${USERS_API_BASE_URL}" \
-	'DOCUMENTS_API_BASE_URL="%s"\n' "${DOCUMENTS_API_BASE_URL}" \
-	'HOST="%s"\n' "${HOST}" \
-	'PORT="%s"\n' "${PORT}" > .env
+	@echo "USERS_API_BASE_URL=\"${USERS_API_BASE_URL}\"" > .env
+	@echo "DOCUMENTS_API_BASE_URL=\"${DOCUMENTS_API_BASE_URL}\"" >> .env
+	@echo "HOST=\"${HOST}\"" >> .env
+	@echo "PORT=\"${PORT}\"" >> .env
 	@echo -e "\033[38;5;208mBuilding image...\033[0m"
 	@docker build -t ${DOCKER_HUB_USER}/${CI_PROJECT_NAME}:${IMG_TAG} .
 

@@ -1,17 +1,12 @@
 # Dashboard-UI
-  - [Предустановка](#предустановка)
   - [Подготовка окружения](#подготовка-окружения)
-  - [Клонирование проекта](#клонирование-проекта)
-  - [Установка yarn](#установка-yarn)
-  - [Подготовка окружения](#подготовка-окружения)
-  - [Сборка микросервиса](#сборка-микросервиса)
-  - [Запуск микросервиса](#запуск-микросервиса)
   - [Проверка микросервиса](#проверка-работы-микросервиса)
   - [Деплой микросервиса в контейнере](#деплой-микросервиса-в-контейнере)
 
-## Предустановка
+## Подготовка окружения
 
- 1. Установите `yarn` версии 1.22.22 или выше.
+ 1. Установи `yarn` версии 1.22.22 или выше
+
  ```bash
 $ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 $ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
@@ -19,7 +14,9 @@ $ sudo apt update
 $ sudo apt install yarn -y
 $ yarn --version # проверить версию yarn
  ```
- 2. Установите Node.js v16
+
+ 2. Установи Node.js v16
+
  ```bash
 $ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash # если nvm еще не установлен
 $ source ~/.bashrc
@@ -28,22 +25,20 @@ $ nvm use 16
 $ node --version проверить версию node.js
  ```
 
-## Клонирование проекта
+3. Склонируй проект
 
 ```bash
 $ git clone git@otusteam.gitlab.yandexcloud.net:devops/devops-2025-01/avbesolov/dashboard-ui.git
 ```
 
-## Установка yarn
+4. Установи зависимости проекта
 
 ```bash
 $ cd dashboard-ui
 $ yarn install
 ```
 
-## Подготовка окружения
-
-Создайте файл `.env` с необходимыми переменными окружения
+5. Подготовь `.env`-файл
 
 Пример файла:
 ```bash
@@ -55,28 +50,28 @@ HOST="127.0.0.1"
 EOF
 ```
 
-## Сборка микросервиса
+6. Выполни сборку проекта
 
 ```bash
 $ yarn build
 ```
 
-## Запуск микросервиса
+7. Запусти сервис
 
 ```bash
 $ yarn global add serve
 $ nohup serve -s build > serve.log 2>&1 &
 ```
 
-## Проверка работы микросервиса
+## Проверка работоспособности микросервиса
 
-! Не забудьте проверить, доступны ли `users-api` и `documents-api` из среды, в которой вы запускаете `dashboard-ui`
+! Не забудь проверить, доступны ли `users-api` и `documents-api` из среды, в которой ты запускаешь `dashboard-ui`
 
 ```bash
 $ curl {DOCUMENTS_API_BASE_URL}/documents/health-check
 ```
 
-Успешно настроенное приложение возвращает подобный ответ:
+Успешно запущенный микросервис возвращает подобный ответ:
 
 ```json
 {
@@ -97,7 +92,7 @@ $ curl {DOCUMENTS_API_BASE_URL}/documents/health-check
 $ curl {USERS_API_BASE_URL}/users/health-check
 ```
 
-Успешно настроенное приложение возвращает подобный ответ:
+Успешно запущенный микросервис возвращает подобный ответ:
 
 ```json
 {
@@ -114,17 +109,18 @@ $ curl {USERS_API_BASE_URL}/users/health-check
 }
 ```
 
-Если **API** недоступны или что-то не так с `.env`, вы увидите ошибки на страницах `/users` и `/documents`
+Если **API** недоступны или что-то не так с `.env`, ты увидишь плашку о недоступности сервиса на главной странице приложения.
 
 В случае успеха приложение будет доступно по адресу `http://{HOST_URL}:3000`
 
 ---
 
-# Деплой микросервиса в контейнере
+## Деплой микросервиса в контейнере
 
-1. Устанавливаем докер при необходимости. Описано [тут](https://otusteam.gitlab.yandexcloud.net/devops/devops-2025-01/avbesolov/deploy-app#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-dockera)
+1. Устанави `docker`, если необходимо. Описано [тут](https://otusteam.gitlab.yandexcloud.net/devops/devops-2025-01/avbesolov/deploy-app#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-dockera)
 
-2. Создайте файл `.env` с необходимыми переменными окружения
+
+2. Подготовь `.env`-файл
 
 Пример файла:
 ```bash
@@ -132,17 +128,17 @@ $ cat << EOF > .env
 USERS_API_BASE_URL="http://158.160.30.19:3002"
 DOCUMENTS_API_BASE_URL="http://158.160.30.19:3001"
 PORT="3000"
-HOST="postgresql-db" # Название контейнера с СУБД
+HOST="db" # Название контейнера с СУБД
 EOF
 ```
 
-3. Собираем образ
+3. Собери образ
 
 ```bash
 $ docker build -t besolov/dashboard-ui:v1 .
 ```
 
-4. Поднимаем контейнер с микросервисом
+4. Задеплой контейнер с микросервисом
 
 ```bash
 $ docker run -d -p 3000:3000 --network my-network --name dashboard-ui besolov/dashboard-ui:v1

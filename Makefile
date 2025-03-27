@@ -16,5 +16,5 @@ build:
 
 push:
 	@echo -e "\033[38;5;208mPushing image to dockerhub....\033[0m"
-	@echo ${DOCKER_HUB_PASSWORD} | docker login -u ${DOCKER_HUB_USER} --password-stdin
+	@echo $(shell echo -n '${DOCKER_HUB_PASSWORD}' | base64 -d) | docker login -u ${DOCKER_HUB_USER} --password-stdin
 	@docker push ${DOCKER_HUB_USER}/${CI_PROJECT_NAME}:${IMG_TAG}

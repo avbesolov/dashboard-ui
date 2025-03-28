@@ -7,12 +7,16 @@ const UsersList = (props) => {
   const [users, setUsers] = useState([]);
   const usersRef = useRef();
   const [isApiAvailable, setIsApiAvailable] = useState(false);
-
+  const [showApiError, setShowApiError] = useState(false);
+  const apiErrorTimerRef = useRef(null);
 
   usersRef.current = users;
 
   useEffect(() => {
-    if (isApiAvailable) retrieveUsers();
+    if (isApiAvailable) {
+      retrieveUsers();
+      setShowApiError(false);
+    }
     checkUsersApi();
   }, [isApiAvailable]);
 
@@ -29,13 +33,38 @@ const UsersList = (props) => {
   const checkUsersApi = () => {
     UserDataService.checkApi()
       .then((state) => {
-        setIsApiAvailable(state)
+        setIsApiAvailable(state);
+        if (!state) {
+          // Если API недоступен, запускаем таймер
+          apiErrorTimerRef.current = setTimeout(() => {
+            setShowApiError(true);
+          }, 3000);
+        } else {
+          // Если API доступен, очищаем таймер
+          if (apiErrorTimerRef.current) {
+            clearTimeout(apiErrorTimerRef.current);
+            apiErrorTimerRef.current = null;
+          }
+        }
       })
       .catch((e) => {
         console.log(e);
-        setIsApiAvailable(false)
+        setIsApiAvailable(false);
+        // В случае ошибки также запускаем таймер
+        apiErrorTimerRef.current = setTimeout(() => {
+          setShowApiError(true);
+        }, 3000);
       });
   };
+
+  // Очищаем таймер при размонтировании компонента
+  useEffect(() => {
+    return () => {
+      if (apiErrorTimerRef.current) {
+        clearTimeout(apiErrorTimerRef.current);
+      }
+    };
+  }, []);
 
   const openUser = useCallback((rowIndex) => {
     const id = usersRef.current[rowIndex].id;
@@ -123,7 +152,7 @@ const UsersList = (props) => {
 
   return (
     <div className="list row">
-      { !isApiAvailable ?
+      { showApiError && !isApiAvailable ?
         <div className="col-md-12 list alert alert-danger text-center" role="alert">
           Users API is not available!
         </div> : null

@@ -8,12 +8,16 @@ const DocumentsList = (props) => {
   const [data, setData] = useState({});
   const documentsRef = useRef();
   const [isApiAvailable, setIsApiAvailable] = useState(false);
-
+  const [showApiError, setShowApiError] = useState(false);
+  const apiErrorTimerRef = useRef(null);
 
   documentsRef.current = documents;
 
   useEffect(() => {
-    if (isApiAvailable) retrieveDocuments();
+    if (isApiAvailable) {
+      retrieveDocuments();
+      setShowApiError(false);
+    }
     checkUsersApi();
   }, [data, isApiAvailable]);
 
@@ -30,13 +34,38 @@ const DocumentsList = (props) => {
   const checkUsersApi = () => {
     DocumentService.checkApi()
       .then((state) => {
-        setIsApiAvailable(state)
+        setIsApiAvailable(state);
+        if (!state) {
+          // Если API недоступен, запускаем таймер
+          apiErrorTimerRef.current = setTimeout(() => {
+            setShowApiError(true);
+          }, 3000);
+        } else {
+          // Если API доступен, очищаем таймер
+          if (apiErrorTimerRef.current) {
+            clearTimeout(apiErrorTimerRef.current);
+            apiErrorTimerRef.current = null;
+          }
+        }
       })
       .catch((e) => {
         console.log(e);
-        setIsApiAvailable(false)
+        setIsApiAvailable(false);
+        // В случае ошибки также запускаем таймер
+        apiErrorTimerRef.current = setTimeout(() => {
+          setShowApiError(true);
+        }, 3000);
       });
   };
+
+  // Очищаем таймер при размонтировании компонента
+  useEffect(() => {
+    return () => {
+      if (apiErrorTimerRef.current) {
+        clearTimeout(apiErrorTimerRef.current);
+      }
+    };
+  }, []);
 
   const openDocument = useCallback((rowIndex) => {
     const id = documentsRef.current[rowIndex].id;
@@ -152,7 +181,7 @@ const DocumentsList = (props) => {
 
   return (
     <div className="list row">
-      { !isApiAvailable ?
+      { showApiError && !isApiAvailable ?
         <div className="col-md-12 list alert alert-danger text-center" role="alert">
           Documents API is not available!
         </div> : null

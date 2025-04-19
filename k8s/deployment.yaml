@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard-ui
+  labels:
+    app: dashboard-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dashboard-ui
+  template:
+    metadata:
+      labels:
+        app: dashboard-ui
+    spec:
+      containers:
+      - name: dashboard-ui
+        image: dashboard-ui:v03-28
+        ports:
+        - containerPort: 3000
+        env:
+        - name: USERS_API_BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: dashboard-ui-config
+              key: users_api_base_url
+        - name: DOCUMENTS_API_BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: dashboard-ui-config
+              key: documents_api_base_url
+        - name: PORT
+          valueFrom:
+            configKeyRef:
+              name: dashboard-ui-config
+              key: port
+        - name: HOST
+          valueFrom:
+            configKeyRef:
+              name: dashboard-ui-config
+              key: host
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5

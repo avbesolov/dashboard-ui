@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: dashboard-ui
+  namespace: my-app
   labels:
     app: dashboard-ui
 spec:
@@ -32,12 +33,12 @@ spec:
               key: documents_api_base_url
         - name: PORT
           valueFrom:
-            configKeyRef:
+            configMapKeyRef:
               name: dashboard-ui-config
               key: port
         - name: HOST
           valueFrom:
-            configKeyRef:
+            configMapKeyRef:
               name: dashboard-ui-config
               key: host
         resources:
@@ -47,15 +48,25 @@ spec:
           requests:
             cpu: "200m"
             memory: "256Mi"
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          failureThreshold: 30
+          periodSeconds: 10
         livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 60
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
           httpGet:
             path: /health
             port: 3000
           initialDelaySeconds: 30
           periodSeconds: 10
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 3000
-          initialDelaySeconds: 5
-          periodSeconds: 5
+          timeoutSeconds: 5
+          failureThreshold: 3

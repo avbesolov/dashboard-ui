@@ -52,8 +52,8 @@ spec:
           httpGet:
             path: /health
             port: 3000
-          failureThreshold: 30
-          periodSeconds: 10
+          failureThreshold: 60
+          periodSeconds: 5
         livenessProbe:
           httpGet:
             path: /health

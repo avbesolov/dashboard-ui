@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: dashboard-ui
-        image: besolov/dashboard-ui:v03-28
+        image: besolov/dashboard-ui:for-k8s-v3
         ports:
         - containerPort: 3000
         env:

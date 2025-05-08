@@ -6,7 +6,7 @@ metadata:
   labels:
     app: dashboard-ui
 data:
-  users_api_base_url: "http://users-api-service:3002"
-  documents_api_base_url: "http://documents-api-service:3001"
+  users_api_base_url: "/users"
+  documents_api_base_url: "/documents"
   port: "3000"
   host: "postgres-service"

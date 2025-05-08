@@ -3,14 +3,26 @@ kind: Ingress
 metadata:
   name: dashboard-ui-ingress
   namespace: my-app
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   ingressClassName: nginx
   rules:
-    - host: app.51.250.34.131.nip.io
+    - host: app.51.250.34.131.traefik.me
       http:
         paths:
+          - path: /users
+            pathType: Prefix
+            backend:
+              service:
+                name: users-api-service
+                port:
+                  number: 3002
+          - path: /documents
+            pathType: Prefix
+            backend:
+              service:
+                name: documents-api-service
+                port:
+                  number: 3001
           - path: /
             pathType: Prefix
             backend:

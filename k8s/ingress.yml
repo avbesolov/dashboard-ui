@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: dashboard-ui-ingress
-  namespace: my-app
+  namespace: otus-app
 spec:
   ingressClassName: nginx
   rules:

@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: app.51.250.34.131.traefik.me
+    - host: app.158.160.182.6.traefik.me
       http:
         paths:
           - path: /users

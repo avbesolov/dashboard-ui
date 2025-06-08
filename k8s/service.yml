@@ -9,7 +9,12 @@ spec:
   selector:
     app: dashboard-ui
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 3000
       targetPort: 3000
+    - name: metrics
+      protocol: TCP
+      port: 9100
+      targetPort: 9100
   type: ClusterIP

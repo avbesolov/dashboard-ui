@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: dashboard-ui
+  namespace: monitoring
+  labels:
+    release: prom
+spec:
+  selector:
+    matchLabels:
+      app: dashboard-ui
+  namespaceSelector:
+    matchNames:
+      - otus-app
+  endpoints:
+    - port: metrics
+      interval: 15s
+      path: /metrics

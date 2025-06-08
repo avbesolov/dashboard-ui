@@ -6,7 +6,7 @@ metadata:
   labels:
     app: dashboard-ui
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: dashboard-ui
@@ -20,6 +20,9 @@ spec:
         image: besolov/dashboard-ui:for-k8s-v3
         ports:
         - containerPort: 3000
+          name: http
+        - containerPort: 3000
+          name: metrics
         env:
         - name: USERS_API_BASE_URL
           valueFrom:
@@ -42,18 +45,12 @@ spec:
               name: dashboard-ui-config
               key: host
         resources:
-          limits:
-            cpu: "500m"
-            memory: "512Mi"
           requests:
-            cpu: "200m"
-            memory: "256Mi"
-        startupProbe:
-          httpGet:
-            path: /health
-            port: 3000
-          failureThreshold: 60
-          periodSeconds: 5
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
         livenessProbe:
           httpGet:
             path: /health
@@ -64,9 +61,20 @@ spec:
           failureThreshold: 3
         readinessProbe:
           httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
             path: /health
             port: 3000
-          initialDelaySeconds: 30
-          periodSeconds: 10
-          timeoutSeconds: 5
-          failureThreshold: 3
+          periodSeconds: 5
+          failureThreshold: 60
+      - name: node-exporter
+        image: prom/node-exporter:v1.6.1
+        ports:
+        - containerPort: 9100
+          name: metrics
